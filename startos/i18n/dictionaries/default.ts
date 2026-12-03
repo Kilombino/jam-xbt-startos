@@ -14,6 +14,9 @@ const dict = {
   'RPC filter': 15,
   'The node answers through the RPC filter': 16,
   'The RPC filter or the node does not answer': 17,
+  'The RPC filter is listening': 18,
+  'The RPC filter is not listening': 19,
+  'the last answer was late; retrying': 20,
 
   // actions/chooseNode.ts
   'Automatic uses Bitcoin Knots (BLAKE2b) Companion if it is installed, otherwise Bitcoin (bitcoind). Jam checks that the node follows the BLAKE2b chain before using it.': 9,

@@ -70,17 +70,23 @@ export const main = sdk.setupMain(async ({ effects }) => {
   }
 
   // Jam, jmwalletd, the maker, the taker and the orderbook watcher talk to the network:
-  // their container gets no access to the node's volume (cookie) at all.
+  // their containers get no access to the node's volume (cookie) at all.
+  const dataMount = sdk.Mounts.of().mountVolume({
+    volumeId: 'main',
+    subpath: null,
+    mountpoint: '/data',
+    readonly: false,
+  })
+  // For the oneshots ('perms', 'chain'). NOT the one 'jam' runs in: 'jam' runs as the
+  // container's init (runAsInit), so once it stops that container has no init left and
+  // nothing more can be started in it ("open .../proc/1/ns/pid: No such file or
+  // directory"). Up to 0.44.1:0 'chain' ran there: after a stop of 'jam' it failed every
+  // 30 s and Jam never came back until a manual restart.
   const sub = await sdk.SubContainer.of(
     effects,
     { imageId: 'jam' },
-    sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
-      subpath: null,
-      mountpoint: '/data',
-      readonly: false,
-    }),
-    'jam',
+    dataMount,
+    'setup',
   )
 
   // JoinBlaket's RPC filter: the only container that can read the node's RPC cookie
@@ -139,28 +145,27 @@ export const main = sdk.setupMain(async ({ effects }) => {
             PYTHONUNBUFFERED: '1',
           },
         },
+        // Ready = the filter listens. Whether the node answers through it is the
+        // separate 'node' health check below. Nothing requires either: a slow or briefly
+        // unreachable node must not stop 'chain' and, with it, Jam (0.44.1:0 did, on
+        // one timed-out check).
         ready: {
           display: i18n('RPC filter'),
           fn: () =>
-            sdk.healthCheck.runHealthScript(
-              [
-                'env',
-                ...Object.entries(filterEnv).map(([k, v]) => `${k}=${v}`),
-                'python',
-                '/usr/local/lib/jm-xbt/rpc_filter.py',
-                '--check',
-              ],
-              filterSub,
-              {
-                timeout: 30_000,
-                errorMessage: i18n(
-                  'The RPC filter or the node does not answer',
-                ),
-                message: () => i18n('The node answers through the RPC filter'),
-              },
-            ),
+            sdk.healthCheck.checkPortListening(effects, filterPort, {
+              successMessage: i18n('The RPC filter is listening'),
+              errorMessage: i18n('The RPC filter is not listening'),
+            }),
         },
         requires: [],
+      })
+      .addHealthCheck('node', {
+        ready: {
+          display: i18n('BLAKE2b node'),
+          trigger: sdk.trigger.cooldownTrigger(20_000),
+          fn: nodeCheck(filterSub, filterEnv),
+        },
+        requires: ['rpc-filter'],
       })
       // Waits for the node to answer (through the filter), then refuses anything but the
       // BLAKE2b chain (`bitcoind` is also the id of SHA256d Bitcoin) and anything but
@@ -180,10 +185,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
             HOME: '/tmp',
           },
         },
-        requires: ['perms', 'rpc-filter'],
+        // Not 'rpc-filter': preflight.py itself retries every 10 s until the node answers
+        // through the filter, and a requirement would pause 'chain' (and Jam after it)
+        // whenever the filter's readiness flapped.
+        requires: ['perms'],
       })
       .addDaemon('jam', {
-        subcontainer: sub,
+        // Its own container: it runs as that container's init (see `sub` above).
+        subcontainer: sdk.SubContainer.of(
+          effects,
+          { imageId: 'jam' },
+          dataMount,
+          'jam',
+        ),
         exec: {
           // tini -g -- jm-xbt-entrypoint: Tor, the orderbook watcher and jmwalletd (Jam),
           // as uid 1000, with the filter's URL and credentials only.
@@ -208,8 +222,73 @@ export const main = sdk.setupMain(async ({ effects }) => {
               errorMessage: i18n('The web interface is not ready'),
             }),
         },
-        // Not 'rpc-filter' itself: a node blip would then restart Jam mid-CoinJoin.
+        // Only 'chain', a oneshot that stays done once it has passed: nothing about the
+        // node's health later stops Jam (a node blip would cut a CoinJoin short).
         requires: ['chain'],
       })
   )
 })
+
+/**
+ * The node, asked through the filter (`rpc_filter.py --check`: getblockchaininfo, 20 s
+ * socket timeout). Tolerant: a node busy validating a block can miss one answer, so it
+ * only reports a failure after `nodeGraceMs` without a good answer; until then it keeps
+ * the last good result and says the last answer was late.
+ */
+const nodeGraceMs = 120_000
+function nodeCheck(
+  filterSub: {
+    exec: (
+      cmd: string[],
+      opts?: { timeout?: number | null },
+    ) => Promise<{
+      exitCode: number | null
+      stdout: string | Buffer
+      stderr: string | Buffer
+    }>
+  },
+  filterEnv: Record<string, string>,
+) {
+  let lastOk: number | null = null
+  let lastOkMessage = ''
+  return async () => {
+    let out = ''
+    let ok = false
+    try {
+      const res = await filterSub.exec(
+        [
+          'env',
+          ...Object.entries(filterEnv).map(([k, v]) => `${k}=${v}`),
+          'python',
+          '/usr/local/lib/jm-xbt/rpc_filter.py',
+          '--check',
+        ],
+        { timeout: 30_000 },
+      )
+      out = res.stdout.toString().trim()
+      ok = res.exitCode === 0
+    } catch (e) {
+      out = e instanceof Error ? e.message : String(e)
+    }
+    const now = Date.now()
+    if (ok) {
+      lastOk = now
+      lastOkMessage = i18n('The node answers through the RPC filter')
+      return { result: 'success' as const, message: lastOkMessage }
+    }
+    if (lastOk !== null && now - lastOk < nodeGraceMs) {
+      return {
+        result: 'success' as const,
+        message: `${lastOkMessage} (${i18n('the last answer was late; retrying')})`,
+      }
+    }
+    return {
+      result: lastOk === null ? ('loading' as const) : ('failure' as const),
+      message:
+        `${i18n('The RPC filter or the node does not answer')}: ${out}`.slice(
+          0,
+          300,
+        ),
+    }
+  }
+}

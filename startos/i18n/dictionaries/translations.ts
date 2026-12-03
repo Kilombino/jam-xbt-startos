@@ -20,5 +20,8 @@ export default {
     15: 'Filtro RPC',
     16: 'El nodo responde a través del filtro RPC',
     17: 'El filtro RPC o el nodo no responden',
+    18: 'El filtro RPC está escuchando',
+    19: 'El filtro RPC no está escuchando',
+    20: 'la última respuesta llegó tarde; reintentando',
   },
 } satisfies Record<string, LangDict>
