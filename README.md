@@ -91,10 +91,11 @@ by the RPC filter only.
 One interface, `ui` (type `ui`), port 28183, plain HTTP: jmwalletd's API, websocket
 (`/jmws`) and the Jam UI. StartOS terminates TLS. Inside the container Tor (SOCKS 28185,
 control 28186), the orderbook watcher (28184) and the maker's onion listener listen on
-127.0.0.1 only. Outbound: Tor to the three BLAKE2b JoinMarket directories (from 0.43.0-xbt9:
+127.0.0.1 only. Outbound: Tor to the four BLAKE2b JoinMarket directories (from 0.44.1-xbt7:
 `f3tfzgk5ilwfapx427yx5ckeh7ptuvskfxnfnicfo747jyq5mgzdtvad.onion:5222`,
-`xgn4ctdotf6w5tnnqg6revvfyzgxkthbzy25zqxyowhv2cmtuqegwuyd.onion:5222` and
-`ftow7ou2tnxuiowxtva4elpuebzk2vq5cbvj4gqdnbzx6wy2x7awekid.onion:5222`) and to peers' onions;
+`xgn4ctdotf6w5tnnqg6revvfyzgxkthbzy25zqxyowhv2cmtuqegwuyd.onion:5222`,
+`ftow7ou2tnxuiowxtva4elpuebzk2vq5cbvj4gqdnbzx6wy2x7awekid.onion:5222` and
+`xusgpbydxlylfyssresdvkqubiycknkpfq7comz6waw3tlizuwjo2uyd.onion:5222`) and to peers' onions;
 the maker publishes an ephemeral onion through its own Tor while *Earn* is on.
 
 ## Installation and First-Run Flow

@@ -1,13 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-// 0.44.1 = JoinMarket-NG 0.44.1, XBT build xbt6 (image tag 0.44.1-xbt6). See UPDATING.md.
+// 0.44.1 = JoinMarket-NG 0.44.1, XBT build xbt7 (image tag 0.44.1-xbt7). See UPDATING.md.
 export const current = VersionInfo.of({
-  version: '0.44.1:5',
+  version: '0.44.1:6',
   releaseNotes: {
     en_US:
-      'JoinBlaket 0.44.1-xbt6. A maker that just started now shows in the order book with its fidelity bond within seconds (it could take up to a minute). The Jar UTXO list no longer shows the cj-out tag twice. Jam v2.0.0-beta.4-xbt14. Your wallets are kept.',
+      'JoinBlaket 0.44.1-xbt7. Jam now uses a fourth BLAKE2b directory, run by a community member (xusgpbyd…onion), next to the other three: if one is down, the market keeps going on the others. If you run a maker, it now announces on all four. Jam v2.0.0-beta.4-xbt14. Your wallets are kept.',
     es_ES:
-      'JoinBlaket 0.44.1-xbt6. Un maker que acaba de arrancar aparece ahora en el libro de órdenes con su bono de fidelidad en segundos (podía tardar hasta un minuto). La lista de UTXO del bote ya no muestra la etiqueta cj-out dos veces. Jam v2.0.0-beta.4-xbt14. Tus carteras se conservan.',
+      'JoinBlaket 0.44.1-xbt7. Jam usa ahora un cuarto directorio BLAKE2b, de un miembro de la comunidad (xusgpbyd…onion), además de los otros tres: si uno se cae, el mercado sigue en los demás. Si tienes un maker, ahora se anuncia en los cuatro. Jam v2.0.0-beta.4-xbt14. Tus carteras se conservan.',
   },
   migrations: {
     up: async ({ effects }) => {},
