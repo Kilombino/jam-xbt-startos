@@ -1,13 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt1 (image tag 0.45.0-xbt1). See UPDATING.md.
+// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt2 (image tag 0.45.0-xbt2). See UPDATING.md.
 export const current = VersionInfo.of({
-  version: '0.45.0:0',
+  version: '0.45.0:1',
   releaseNotes: {
     en_US:
-      'JoinBlaket 0.45.0-xbt1, on JoinMarket-NG 0.45.0. Sturdier directories and makers (memory limits, busy peers can no longer crowd out other offers), fewer failed CoinJoins (the taker broadcasts itself if the makers do not, a directory dropping mid-round no longer ends it, a restarted taker can retry at once), a destination address of another network is refused before any maker is contacted, and no more addresses, descriptors or seed words in the logs. Everything JoinBlaket adds stays as it was. Works with makers, takers and directories still on 0.44.1-xbt7. Jam v2.0.0-beta.4-xbt14. Your wallets are kept.',
+      'JoinBlaket 0.45.0-xbt2. On the Send page, when jar 0 (Apricot) only lets a CoinJoin spend your largest deposit, you can now tick "Combine these coins anyway". The CoinJoin then spends all the selected coins of jar 0 together, even for a small amount, which also consolidates them. This links them publicly as one owner\'s (there is a warning), and fidelity bonds are never included. Also fixed: the Details button in Select UTXOs closed the dialog. Works with makers and directories still on 0.45.0-xbt1. Jam v2.0.0-beta.4-xbt15. Your wallets are kept.',
     es_ES:
-      'JoinBlaket 0.45.0-xbt1, sobre JoinMarket-NG 0.45.0. Directorios y makers más robustos (límites de memoria, unos pocos peers ruidosos ya no tapan las ofertas de los demás), menos CoinJoins fallidos (el taker difunde la tx él mismo si los makers no lo hacen, la caída de un directorio a mitad de ronda ya no la corta, un taker reiniciado puede reintentar enseguida), una dirección de destino de otra red se rechaza antes de contactar con ningún maker, y ya no salen direcciones, descriptores ni palabras de la semilla en los registros. Todo lo propio de JoinBlaket sigue igual. Funciona con makers, takers y directorios que sigan en 0.44.1-xbt7. Jam v2.0.0-beta.4-xbt14. Tus carteras se conservan.',
+      'JoinBlaket 0.45.0-xbt2. En Enviar, cuando el bote 0 (Apricot) solo deja gastar tu mayor depósito en un CoinJoin, ahora puedes marcar «Juntar estas monedas de todos modos». El CoinJoin gasta entonces juntas todas las monedas seleccionadas del bote 0, aunque el importe sea pequeño, y así también las consolida. Eso las enlaza a la vista de todos como del mismo dueño (hay un aviso), y los bonos de fidelidad nunca se incluyen. Arreglado también: el botón Detalles de «Seleccionar UTXOs» cerraba el diálogo. Funciona con makers y directorios que sigan en 0.45.0-xbt1. Jam v2.0.0-beta.4-xbt15. Tus carteras se conservan.',
   },
   migrations: {
     up: async ({ effects }) => {},
