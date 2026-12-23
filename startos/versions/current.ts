@@ -1,13 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt3 (image tag 0.45.0-xbt3). See UPDATING.md.
+// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt4 (image tag 0.45.0-xbt4). See UPDATING.md.
 export const current = VersionInfo.of({
-  version: '0.45.0:2',
+  version: '0.45.0:3',
   releaseNotes: {
     en_US:
-      'JoinBlaket 0.45.0-xbt3. On the Send page, an address of the jar you are sending from no longer blocks the send: you get a warning that explains the privacy cost instead (the coins stay in the same jar and can be linked later), and the confirmation says so too. Handy to consolidate coins inside one jar, with or without CoinJoin. The amount field now shows thousands separators while you type (1,000,000), and the Community Discord link is updated. Only Jam changes (v2.0.0-beta.4-xbt16); the engine is the same as 0.45.0-xbt2. Your wallets are kept.',
+      'JoinBlaket 0.45.0-xbt4. Sweep on the Send page now always matches the coins you can spend: freezing or unfreezing coins updates the amount and the coins, and the confirmation lists exactly the coins spent (before, a sweep could show an old total and fail with "Input UTXO is frozen"). The Send page explains frozen coins, and the message after "Select UTXOs" is fixed. New: a direct send can combine coins from several jars on purpose (off by default, with a privacy warning; fidelity bonds never included). Earn has a short "How does Earn use my jars?" section. Jam v2.0.0-beta.4-xbt17. Your wallets are kept.',
     es_ES:
-      'JoinBlaket 0.45.0-xbt3. En Enviar, una dirección del bote desde el que envías ya no bloquea el envío: en su lugar sale un aviso que explica lo que pierdes de privacidad (las monedas se quedan en el mismo bote y luego se pueden relacionar), y la confirmación también lo dice. Sirve para consolidar monedas dentro de un bote, con o sin CoinJoin. El campo Importe muestra ahora separadores de miles mientras escribes (1.000.000), y el enlace de Discord de Comunidad está actualizado. Solo cambia Jam (v2.0.0-beta.4-xbt16); el motor es el mismo que en 0.45.0-xbt2. Tus carteras se conservan.',
+      'JoinBlaket 0.45.0-xbt4. «Vaciar» en Enviar coincide siempre con las monedas que puedes gastar: congelar o descongelar monedas actualiza el importe y las monedas, y la confirmación lista exactamente las que se gastan (antes podía mostrar un total viejo y fallar con «Input UTXO is frozen»). Enviar explica las monedas congeladas y se corrige el mensaje tras «Elegir UTXOs». Nuevo: un envío directo puede juntar monedas de varios botes a propósito (desactivado por defecto, con aviso de privacidad; nunca incluye bonos de fidelidad). Ganar tiene una sección corta «¿Cómo usa Earn mis botes?». Jam v2.0.0-beta.4-xbt17. Tus carteras se conservan.',
   },
   migrations: {
     up: async ({ effects }) => {},
