@@ -1,13 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt2 (image tag 0.45.0-xbt2). See UPDATING.md.
+// 0.45.0 = JoinMarket-NG 0.45.0, XBT build xbt3 (image tag 0.45.0-xbt3). See UPDATING.md.
 export const current = VersionInfo.of({
-  version: '0.45.0:1',
+  version: '0.45.0:2',
   releaseNotes: {
     en_US:
-      'JoinBlaket 0.45.0-xbt2. On the Send page, when jar 0 (Apricot) only lets a CoinJoin spend your largest deposit, you can now tick "Combine these coins anyway". The CoinJoin then spends all the selected coins of jar 0 together, even for a small amount, which also consolidates them. This links them publicly as one owner\'s (there is a warning), and fidelity bonds are never included. Also fixed: the Details button in Select UTXOs closed the dialog. Works with makers and directories still on 0.45.0-xbt1. Jam v2.0.0-beta.4-xbt15. Your wallets are kept.',
+      'JoinBlaket 0.45.0-xbt3. On the Send page, an address of the jar you are sending from no longer blocks the send: you get a warning that explains the privacy cost instead (the coins stay in the same jar and can be linked later), and the confirmation says so too. Handy to consolidate coins inside one jar, with or without CoinJoin. The amount field now shows thousands separators while you type (1,000,000), and the Community Discord link is updated. Only Jam changes (v2.0.0-beta.4-xbt16); the engine is the same as 0.45.0-xbt2. Your wallets are kept.',
     es_ES:
-      'JoinBlaket 0.45.0-xbt2. En Enviar, cuando el bote 0 (Apricot) solo deja gastar tu mayor depósito en un CoinJoin, ahora puedes marcar «Juntar estas monedas de todos modos». El CoinJoin gasta entonces juntas todas las monedas seleccionadas del bote 0, aunque el importe sea pequeño, y así también las consolida. Eso las enlaza a la vista de todos como del mismo dueño (hay un aviso), y los bonos de fidelidad nunca se incluyen. Arreglado también: el botón Detalles de «Seleccionar UTXOs» cerraba el diálogo. Funciona con makers y directorios que sigan en 0.45.0-xbt1. Jam v2.0.0-beta.4-xbt15. Tus carteras se conservan.',
+      'JoinBlaket 0.45.0-xbt3. En Enviar, una dirección del bote desde el que envías ya no bloquea el envío: en su lugar sale un aviso que explica lo que pierdes de privacidad (las monedas se quedan en el mismo bote y luego se pueden relacionar), y la confirmación también lo dice. Sirve para consolidar monedas dentro de un bote, con o sin CoinJoin. El campo Importe muestra ahora separadores de miles mientras escribes (1.000.000), y el enlace de Discord de Comunidad está actualizado. Solo cambia Jam (v2.0.0-beta.4-xbt16); el motor es el mismo que en 0.45.0-xbt2. Tus carteras se conservan.',
   },
   migrations: {
     up: async ({ effects }) => {},
